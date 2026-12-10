@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         GitHub 镜像加速助手
 // @namespace    https://github.com/ghma
-// @version      1.10.0
+// @version      1.10.1
 // @description  镜像浏览 / Clone / Raw / Release / Archive 加速，多线路重试、多条自定义线路（含 API 加速）、按用途分线路、线路禁用置顶、浅克隆、Actions 制品登录态/Token 下载、Gist 支持、诊断报告、配置导入导出、浮动按钮拖动贴边
 // @author       ghma
 // @license      MIT
@@ -160,6 +160,8 @@
     { id: 'ak-tvv-tw', label: 'tvv.tw', type: 'proxy', base: 'https://tvv.tw/', caps: { raw: true, downloads: true, clone: true } },
     { id: 'ak-ghproxy-icu', label: 'ghproxy.icu', type: 'proxy', base: 'https://ghproxy.icu/', caps: { raw: true, downloads: true, clone: true } },
     { id: 'ak-xsadwsd-kdns-fr', label: 'xsadwsd.kdns.fr', type: 'proxy', base: 'https://xsadwsd.kdns.fr/', caps: { raw: true, downloads: true, clone: true } },
+    // 2026-12-10 实测通过（Raw + Release/Archive，浏览器环境）；命令行 git clone 会被 Cloudflare 托管挑战拦截，故不标 clone
+    { id: 'rapidgit', label: 'rapidgit.jjda.de5.net', type: 'proxy', base: 'https://rapidgit.jjda.de5.net/', caps: { raw: true, downloads: true } },
     {
       id: 'jsdelivr',
       label: 'jsDelivr（模板）',
@@ -189,7 +191,7 @@
   }
 
   const STORE_KEY = 'ghma:settings';
-  const SCRIPT_VERSION = '1.10.0';
+  const SCRIPT_VERSION = '1.10.1';
   const defaultCustom = (id) => ({
     id: id || 'custom',
     label: '',
